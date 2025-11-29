@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven-A-Side Squad Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold mb-2">Seven-A-Side Squad Builder</h1>
+            <div class="flex justify-center">
+                <input type="text" id="lineupName" placeholder="Enter lineup name" class="bg-gray-800 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full max-w-md">
+            </div>
+        </header>
+        <main>
+<!-- Field Background -->
+            <div class="relative field-container mb-8">
+                <!-- Field Lines -->
+                <div class="field-lines"></div>
+                <div class="center-circle"></div>
+                <div class="halfway-line"></div>
+                <div class="penalty-area"></div>
+                <div class="goal-area"></div>
+
+                <!-- Player Positions for 2-3-1 Formation (default) -->
+                <div class="player-slot" data-position="gk" style="bottom: 20px; left: 50%; transform: translateX(-50%);">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+
+                <!-- Defenders -->
+                <div class="player-slot" data-position="def1" style="bottom: 30%; left: 30%;">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+                <div class="player-slot" data-position="def2" style="bottom: 30%; right: 30%;">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+
+                <!-- Midfielders -->
+                <div class="player-slot" data-position="mid1" style="top: 50%; left: 20%; transform: translateY(-50%);">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+                <div class="player-slot" data-position="mid2" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+                <div class="player-slot" data-position="mid3" style="top: 50%; right: 20%; transform: translateY(-50%);">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+
+                <!-- Forward -->
+                <div class="player-slot" data-position="fwd1" style="top: 30%; left: 50%; transform: translateX(-50%);">
+                    <div class="player-circle">
+                        <i data-feather="plus"></i>
+                    </div>
+                    <div class="player-name"></div>
+                </div>
+            </div>
+<!-- Player Input Modal -->
+            <div id="playerModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                <div class="bg-gray-800 rounded-lg p-6 w-full max-w-sm">
+                    <h3 class="text-xl font-bold mb-4">Add Player</h3>
+                    <input type="text" id="playerInput" placeholder="Player name" class="bg-gray-700 text-white px-4 py-2 rounded-lg w-full mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <div class="flex justify-end space-x-2">
+                        <button id="cancelPlayer" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600">Cancel</button>
+                        <button id="savePlayer" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500">Save</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
